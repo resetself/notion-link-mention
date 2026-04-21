@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <style>
+            body {
+                width: 320px;
+                padding: 16px;
+                font-family: -apple-system, sans-serif;
+                font-size: 13px;
+            }
+            h3 {
+                margin: 0 0 12px 0;
+                font-size: 14px;
+            }
+            .rule-item {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 8px;
+                align-items: center;
+            }
+            .rule-item input {
+                flex: 1;
+                padding: 6px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 12px;
+            }
+            .rule-item button {
+                padding: 6px 10px;
+                background: #ff4444;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 11px;
+            }
+            .add-btn {
+                width: 100%;
+                padding: 8px;
+                background: #2382e7;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                margin-top: 8px;
+            }
+            .hint {
+                color: #666;
+                font-size: 11px;
+                margin-top: 8px;
+                line-height: 1.4;
+            }
+            .status {
+                margin-top: 8px;
+                padding: 6px;
+                border-radius: 4px;
+                font-size: 11px;
+                display: none;
+            }
+            .status.success {
+                background: #d4edda;
+                color: #155724;
+                display: block;
+            }
+        </style>
+    </head>
+    <body>
+        <h3>🔗 代理规则配置</h3>
+        <div id="rules"></div>
+        <button class="add-btn" id="addRule">+ 添加规则</button>
+
+        <div class="hint">
+            匹配目标 URL，匹配到的链接会走浏览器直接请求。<br />
+            例：<code>*.example.com</code>、<code>example.com/user/*</code>
+        </div>
+
+        <div class="status" id="status">已保存</div>
+
+        <script src="popup.js"></script>
+    </body>
+</html>
